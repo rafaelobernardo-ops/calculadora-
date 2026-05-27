@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Simples</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculadora">
+    <input type="text" id="visor" disabled>
+    
+    <div class="botoes">
+        <button class="limpar" onclick="limparVisor()">C</button>
+        <button class="operador" onclick="adicionar('/')">÷</button>
+        <button class="operador" onclick="adicionar('*')">×</button>
+        <button class="operador" onclick="adicionar('-')">-</button>
+        
+        <button onclick="adicionar('7')">7</button>
+        <button onclick="adicionar('8')">8</button>
+        <button onclick="adicionar('9')">9</button>
+        <button class="operador altura-dupla" onclick="adicionar('+')">+</button>
+        
+        <button onclick="adicionar('4')">4</button>
+        <button onclick="adicionar('5')">5</button>
+        <button onclick="adicionar('6')">6</button>
+        
+        <button onclick="adicionar('1')">1</button>
+        <button onclick="adicionar('2')">2</button>
+        <button onclick="adicionar('3')">3</button>
+        <button class="igual altura-dupla" onclick="calcular()">=</button>
+        
+        <button class="largura-dupla" onclick="adicionar('0')">0</button>
+        <button onclick="adicionar('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const visor = document.getElementById('visor');
+
+    // Adiciona números e operadores ao visor
+    function adicionar(valor) {
+        visor.value += valor;
+    }
+
+    // Limpa o visor
+    function limparVisor() {
+        visor.value = '';
+    }
+
+    // Faz o cálculo matemático
+    function calcular() {
+        try {
+            // A função eval() executa a string como código matemático
+            visor.value = eval(visor.value); 
+        } catch (erro) {
+            visor.value = 'Erro';
+        }
+    }
+</script>
+
+</body>
+</html>

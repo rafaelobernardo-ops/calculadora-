@@ -1,0 +1,98 @@
+/* Reset básico de margens e fontes */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Centraliza a calculadora na tela */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #8aced7;
+}
+
+/* Container da calculadora */
+.calculadora {
+    background-color: #02242d;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(28, 126, 159, 0.3);
+    width: 300px;
+}
+
+/* Estilo do visor */
+#visor {
+    width: 100%;
+    height: 60px;
+    background-color: #bccdd1;
+    border: none;
+    border-radius: 5px;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #1b1b1b;
+}
+
+/* Grid para organizar os botões */
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Estilo padrão dos botões */
+button {
+    height: 60px;
+    border: none;
+    border-radius: 20px;
+    background-color: #444;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+/* Cores específicas para operadores e ações */
+.operador {
+    background-color: #ff9800;
+}
+
+.operador:hover {
+    background-color: #e68900;
+}
+
+.limpar {
+    background-color: #f44336;
+    grid-column: span 1; /* Ocupa 1 coluna normal */
+}
+
+.limpar:hover {
+    background-color: #da190b;
+}
+
+.igual {
+    background-color: #4caf50;
+}
+
+.igual:hover {
+    background-color: #45a049;
+}
+
+/* Botões maiores */
+.largura-dupla {
+    grid-column: span 2; /* Ocupa 2 colunas de largura */
+}
+
+.altura-dupla {
+    grid-row: span 2; /* Ocupa 2 linhas de altura */
+    height: 130px; /* Ajusta a altura para compensar o gap */
+}
